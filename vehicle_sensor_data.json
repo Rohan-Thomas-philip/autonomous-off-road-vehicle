@@ -1,0 +1,97 @@
+{
+  "vehicle": {
+    "car_mass": 1500,
+    "friction_coefficient": 0.1,
+    "max_speed": 10,
+    "max_acceleration": 2.5,
+    "max_deceleration": 4.0,
+    "max_jerk": 1.5,
+    "max_steering_angle": 30,
+    "max_steering_rate": 30,
+    "wheel_base": 2.8,
+    "moment_of_inertia": 2250,
+    "car_width": 4.0,
+    "car_height": 1.2
+  },
+  "camera": {
+    "front": {
+      "field_of_view": 70,
+      "range": 30,
+      "resolution": [3864, 2192],
+      "pixel_size_X": 0.00145,
+      "pixel_size_Y": 0.00145,
+      "spectral_response": {
+        "400": 0.42,
+        "450": 0.65,
+        "500": 0.78,
+        "550": 0.89,
+        "600": 0.95,
+        "650": 0.81,
+        "700": 0.60
+      }
+    },
+    "left": {
+      "field_of_view": 60,
+      "range": 25,
+      "resolution": [3864, 2192],
+      "pixel_size_X": 0.00145,
+      "pixel_size_Y": 0.00145,
+      "spectral_response": {
+        "400": 0.42,
+        "450": 0.65,
+        "500": 0.78,
+        "550": 0.89,
+        "600": 0.95,
+        "650": 0.81,
+        "700": 0.60
+      }
+    },
+    "right": {
+      "field_of_view": 60,
+      "range": 25,
+      "resolution": [3864, 2192],
+      "pixel_size_X": 0.00145,
+      "pixel_size_Y": 0.00145,
+      "spectral_response": {
+        "400": 0.42,
+        "450": 0.65,
+        "500": 0.78,
+        "550": 0.89,
+        "600": 0.95,
+        "650": 0.81,
+        "700": 0.60
+      }
+    }
+  },
+  "lidar": {
+    "range": 15.0,
+    "angles_left": [-1.57079633, -1.31946891, -1.0681415, -0.81681408, -0.56548667, -0.31415927],
+    "angles_front": [-0.31415927, -0.20943951, -0.10471976, 0, 0.10471976, 0.20943951, 0.31415927],
+    "angles_right": [0.31415927, 0.56548667, 0.81681408, 1.0681415, 1.31946891, 1.57079633]
+  },
+  "ir_sensors": {
+    "front_lidar_range": 1.5,
+    "front_camera_range": 15.0,
+    "bottom_range": 0.7,
+    "left_range": 1.2,
+    "right_range": 1.2,
+    "front_ir_width": 1.0471975511965976
+  },
+  "gps": {
+    "gps_error_std": 0.05,
+    "smoothing_window": 3,
+    "lateral_offset": 0.05
+  },
+  "filters": {
+    "ekf": {
+      "initial_covariance": [0.01, 0.01, 0.01, 0.01],
+      "process_noise_cov": [0.005, 0.005, 0.01, 0.02],
+      "measurement_noise_cov": [0.05, 0.05, 0.02]
+    },
+    "particle_filter": {
+      "num_particles": 2000,
+      "state_std": [0.05, 0.05, 0.02, 0.05],
+      "measurement_std": [0.05, 0.05, 0.02]
+    }
+  }
+}
